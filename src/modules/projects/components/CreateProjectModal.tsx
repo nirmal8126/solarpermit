@@ -88,35 +88,35 @@ export default function CreateProjectModal({ onClose, onCreated }: CreateProject
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white/20 backdrop-blur-xl border border-white/30 rounded-2xl p-8 max-w-2xl w-full">
+      <div className="bg-white shadow-xl rounded-2xl p-8 max-w-2xl w-full border border-gray-200">
         <div className="mb-4">
-          <h2 className="text-2xl font-bold text-white">Create New Project</h2>
-          <p className="text-blue-100 text-sm">Step {step} of 3</p>
+          <h2 className="text-2xl font-bold text-gray-900">Create New Project</h2>
+          <p className="text-gray-600 text-sm">Step {step} of 3</p>
           <div className="mt-3 flex gap-2">
             {[1, 2, 3].map((s) => (
-              <div key={s} className={`h-2 flex-1 rounded-full ${s <= step ? 'bg-blue-400' : 'bg-white/20'}`} />
+              <div key={s} className={`h-2 flex-1 rounded-full ${s <= step ? 'bg-cyan-500' : 'bg-gray-200'}`} />
             ))}
           </div>
         </div>
 
         {error && (
-          <div className="bg-red-500/20 border border-red-500 text-red-200 px-4 py-3 rounded-lg mb-4">{error}</div>
+          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4">{error}</div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {step === 1 && (
             <>
               <div>
-                <label className="block text-white text-sm font-medium mb-2">Customer Name</label>
-                <input value={customerName} onChange={(e) => setCustomerName(e.target.value)} className="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg text-white" placeholder="John Doe" required />
+                <label className="block text-gray-700 text-sm font-medium mb-2">Customer Name</label>
+                <input value={customerName} onChange={(e) => setCustomerName(e.target.value)} className="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent" placeholder="John Doe" required />
               </div>
               <div>
-                <label className="block text-white text-sm font-medium mb-2">Customer Email</label>
-                <input value={customerEmail} onChange={(e) => setCustomerEmail(e.target.value)} className="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg text-white" placeholder="john@example.com" required />
+                <label className="block text-gray-700 text-sm font-medium mb-2">Customer Email</label>
+                <input value={customerEmail} onChange={(e) => setCustomerEmail(e.target.value)} className="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent" placeholder="john@example.com" required />
               </div>
               <div>
-                <label className="block text-white text-sm font-medium mb-2">Customer Phone</label>
-                <input value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} className="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg text-white" placeholder="(555) 123-4567" />
+                <label className="block text-gray-700 text-sm font-medium mb-2">Customer Phone</label>
+                <input value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} className="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent" placeholder="(555) 123-4567" />
               </div>
             </>
           )}
@@ -124,15 +124,15 @@ export default function CreateProjectModal({ onClose, onCreated }: CreateProject
           {step === 2 && (
             <>
               <div>
-                <label className="block text-white text-sm font-medium mb-2">Street Address</label>
-                <input value={street} onChange={(e) => setStreet(e.target.value)} className="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg text-white" placeholder="123 Main St" required />
+                <label className="block text-gray-700 text-sm font-medium mb-2">Street Address</label>
+                <input value={street} onChange={(e) => setStreet(e.target.value)} className="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent" placeholder="123 Main St" required />
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <input value={city} onChange={(e) => setCity(e.target.value)} className="px-4 py-2 bg-white/20 border border-white/30 rounded-lg text-white" placeholder="City" required />
-                <input value={stateField} onChange={(e) => setStateField(e.target.value)} className="px-4 py-2 bg-white/20 border border-white/30 rounded-lg text-white" placeholder="State" maxLength={2} required />
+                <input value={city} onChange={(e) => setCity(e.target.value)} className="px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent" placeholder="City" required />
+                <input value={stateField} onChange={(e) => setStateField(e.target.value)} className="px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent" placeholder="State" maxLength={2} required />
               </div>
               <div>
-                <input value={zip} onChange={(e) => setZip(e.target.value)} className="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg text-white" placeholder="Zip" required />
+                <input value={zip} onChange={(e) => setZip(e.target.value)} className="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent" placeholder="Zip" required />
               </div>
             </>
           )}
@@ -140,32 +140,32 @@ export default function CreateProjectModal({ onClose, onCreated }: CreateProject
           {step === 3 && (
             <>
               <div>
-                <label className="block text-white text-sm font-medium mb-2">Project Name</label>
-                <input value={name} onChange={(e) => setName(e.target.value)} className="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg text-white" placeholder="Solar Installation - Downtown" required />
+                <label className="block text-gray-700 text-sm font-medium mb-2">Project Name</label>
+                <input value={name} onChange={(e) => setName(e.target.value)} className="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent" placeholder="Solar Installation - Downtown" required />
               </div>
               <div>
-                <label className="block text-white text-sm font-medium mb-2">System Size (kW)</label>
-                <input value={systemSize} onChange={(e) => setSystemSize(e.target.value)} className="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg text-white" type="number" step="0.1" min="0" placeholder="10.5" />
+                <label className="block text-gray-700 text-sm font-medium mb-2">System Size (kW)</label>
+                <input value={systemSize} onChange={(e) => setSystemSize(e.target.value)} className="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent" type="number" step="0.1" min="0" placeholder="10.5" />
               </div>
               <div>
-                <label className="block text-white text-sm font-medium mb-2">Description</label>
-                <textarea value={description} onChange={(e) => setDescription(e.target.value)} className="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg text-white resize-none h-24" placeholder="Project details..." />
+                <label className="block text-gray-700 text-sm font-medium mb-2">Description</label>
+                <textarea value={description} onChange={(e) => setDescription(e.target.value)} className="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 resize-none h-24 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent" placeholder="Project details..." />
               </div>
             </>
           )}
 
           <div className="flex gap-3 pt-4">
             {step > 1 && (
-              <button type="button" onClick={prevStep} className="flex-1 px-4 py-2 bg-white/10 text-white rounded-lg">Back</button>
+              <button type="button" onClick={prevStep} className="flex-1 px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition">Back</button>
             )}
             {step < 3 && (
-              <button type="button" onClick={nextStep} className="flex-1 px-4 py-2 bg-gradient-to-r from-blue-400 to-blue-600 text-white rounded-lg">Next</button>
+              <button type="button" onClick={nextStep} className="flex-1 px-4 py-2 bg-gradient-to-r from-cyan-400 to-cyan-600 hover:from-cyan-500 hover:to-cyan-700 text-white rounded-lg transition">Next</button>
             )}
             {step === 3 && (
-              <button type="submit" disabled={loading} className="flex-1 px-4 py-2 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg">{loading ? 'Creating...' : 'Create Project'}</button>
+              <button type="submit" disabled={loading} className="flex-1 px-4 py-2 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white rounded-lg transition disabled:opacity-50">{loading ? 'Creating...' : 'Create Project'}</button>
             )}
             {step === 1 && (
-              <button type="button" onClick={onClose} className="flex-1 px-4 py-2 bg-white/10 text-white rounded-lg">Cancel</button>
+              <button type="button" onClick={onClose} className="flex-1 px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition">Cancel</button>
             )}
           </div>
         </form>

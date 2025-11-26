@@ -1,0 +1,22 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Test Signup API",
+			"type": "shell",
+			"command": "curl",
+			"args": [
+				"-X",
+				"POST",
+				"-H",
+				"\"Content-Type: application/json\"",
+				"-d",
+				"'{\"email\":\"test@example.com\",\"password\":\"password123\",\"fullName\":\"Test User\",\"companyName\":\"Test Company\"}'",
+				"http://localhost:3000/api/signup"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		}
+	]
+}

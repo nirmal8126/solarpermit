@@ -35,44 +35,44 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
-        <div className="bg-white/20 backdrop-blur-xl rounded-2xl shadow-2xl p-8 border border-white/30">
-          <h1 className="text-3xl font-bold text-white mb-2">
-            <Link href="/" className="hover:underline">SolarPermit</Link>
+        <div className="bg-white shadow-xl rounded-2xl p-8 border border-gray-200">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+            <Link href="/" className="hover:text-cyan-600 transition">SolarPermit</Link>
           </h1>
-          <p className="text-blue-100 mb-8">Enterprise Solar Management</p>
+          <p className="text-gray-600 mb-8">Enterprise Solar Management</p>
           <div className="mb-4">
-            <Link href="/" className="text-sm text-blue-200 hover:underline">← Back to home</Link>
+            <Link href="/" className="text-sm text-cyan-600 hover:text-cyan-700 hover:underline">← Back to home</Link>
           </div>
 
           {error && (
-            <div className="bg-red-500/20 border border-red-500 text-red-200 px-4 py-3 rounded-lg mb-6">
+            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
               {error}
             </div>
           )}
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-white text-sm font-medium mb-2">Email</label>
+              <label className="block text-gray-700 text-sm font-medium mb-2">Email</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg text-white placeholder-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-white text-sm font-medium mb-2">Password</label>
+              <label className="block text-gray-700 text-sm font-medium mb-2">Password</label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg text-white placeholder-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
                 required
               />
             </div>
@@ -80,15 +80,15 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-500 hover:to-blue-600 text-white font-semibold py-2 rounded-lg transition disabled:opacity-50"
+              className="w-full bg-gradient-to-r from-cyan-400 to-cyan-600 hover:from-cyan-500 hover:to-cyan-700 text-white font-semibold py-2 rounded-lg transition disabled:opacity-50"
             >
               {loading ? 'Logging in...' : 'Sign In'}
             </button>
           </form>
 
-          <p className="text-blue-100 text-sm mt-6 text-center">
+          <p className="text-gray-600 text-sm mt-6 text-center">
             Don't have an account?{' '}
-            <Link href="/signup" className="text-blue-300 hover:text-blue-200 font-semibold">
+            <Link href="/signup" className="text-cyan-600 hover:text-cyan-700 font-semibold">
               Sign up
             </Link>
           </p>

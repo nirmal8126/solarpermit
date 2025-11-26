@@ -79,10 +79,10 @@ export default function StatsGrid() {
   }, []);
 
   const statItems = [
-    { label: 'Projects', value: stats.projects, icon: '🏗️', color: 'from-blue-400 to-blue-600' },
-    { label: 'Tasks', value: stats.tasks, icon: '✓', color: 'from-green-400 to-green-600' },
-    { label: 'Documents', value: stats.documents, icon: '📄', color: 'from-purple-400 to-purple-600' },
-    { label: 'Team Members', value: stats.team, icon: '👥', color: 'from-orange-400 to-orange-600' },
+    { label: 'Projects', value: stats.projects, icon: '🏗️', color: 'bg-cyan-50', textColor: 'text-cyan-600', iconBg: 'bg-cyan-100' },
+    { label: 'Tasks', value: stats.tasks, icon: '✓', color: 'bg-green-50', textColor: 'text-green-600', iconBg: 'bg-green-100' },
+    { label: 'Documents', value: stats.documents, icon: '📄', color: 'bg-purple-50', textColor: 'text-purple-600', iconBg: 'bg-purple-100' },
+    { label: 'Team Members', value: stats.team, icon: '👥', color: 'bg-orange-50', textColor: 'text-orange-600', iconBg: 'bg-orange-100' },
   ];
 
   return (
@@ -90,16 +90,18 @@ export default function StatsGrid() {
       {statItems.map((stat) => (
         <div
           key={stat.label}
-          className={`bg-gradient-to-br ${stat.color} rounded-2xl p-6 shadow-lg`}
+          className={`${stat.color} border border-gray-200 rounded-xl p-5`}
         >
-          <div className="flex justify-between items-start">
-            <div>
-              <p className="text-white/80 text-sm font-medium">{stat.label}</p>
-              <p className="text-white text-3xl font-bold mt-2">
-                {loading ? '-' : stat.value}
-              </p>
+          <div className="flex items-center justify-between mb-3">
+            <div className={`${stat.iconBg} w-10 h-10 rounded-lg flex items-center justify-center`}>
+              <span className="text-xl">{stat.icon}</span>
             </div>
-            <span className="text-4xl">{stat.icon}</span>
+          </div>
+          <div>
+            <p className={`${stat.textColor} text-2xl font-bold`}>
+              {loading ? '-' : stat.value}
+            </p>
+            <p className="text-gray-600 text-xs mt-1 font-medium">{stat.label}</p>
           </div>
         </div>
       ))}

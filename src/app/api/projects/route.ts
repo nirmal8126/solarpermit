@@ -1,8 +1,25 @@
-import { supabase } from '@/lib/supabase';
+import { createClient } from '@supabase/supabase-js';
 import { NextRequest } from 'next/server';
+import { cookies } from 'next/headers';
 
 export async function GET(req: NextRequest) {
   try {
+    const cookieStore = cookies();
+    const allCookies = cookieStore.getAll();
+    const cookieString = allCookies.map(c => `${c.name}=${c.value}`).join('; ');
+
+    const supabase = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      {
+        global: {
+          headers: {
+            Cookie: cookieString,
+          },
+        },
+      }
+    );
+
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
@@ -31,11 +48,40 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const cookieStore = cookies();
+    const allCookies = cookieStore.getAll();
+    const cookieString = allCookies.map(c => `${c.name}=${c.value}`).join('; ');
+
+    const supabase = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      {
+        global: {
+          headers: {
+            Cookie: cookieString,
+          },
+        },
+      }
+    );
+
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
     const body = await req.json();
-    const { name, description, address, status } = body;
+    const {
+      name,
+      description,
+      address,
+      status,
+      customer_name,
+      customer_email,
+      customer_phone,
+      address_street,
+      address_city,
+      address_state,
+      address_zip,
+      system_size_kw,
+    } = body;
 
     // Get user's company
     const { data: profile } = await supabase
@@ -54,7 +100,15 @@ export async function POST(req: NextRequest) {
         name,
         description,
         address,
-        status: status || 'draft'
+        status: status || 'draft',
+        customer_name,
+        customer_email,
+        customer_phone,
+        address_street,
+        address_city,
+        address_state,
+        address_zip,
+        system_size_kw,
       }])
       .select()
       .single();

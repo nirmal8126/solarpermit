@@ -13,7 +13,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 min-h-screen">
+      <body className="bg-gray-50 min-h-screen">
         {children}
       </body>
     </html>
