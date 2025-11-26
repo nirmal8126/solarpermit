@@ -1,0 +1,1 @@
+export default function ActivityItem(){return <div className='p-3 bg-white/20 backdrop-blur-xl rounded-xl shadow'>Activity Item</div>}

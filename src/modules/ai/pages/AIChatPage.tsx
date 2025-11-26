@@ -1,0 +1,1 @@
+export default function AIChatPage(){return <div className='bg-white/20 backdrop-blur-xl p-6 rounded-2xl shadow'>AI Chat UI Placeholder</div>}

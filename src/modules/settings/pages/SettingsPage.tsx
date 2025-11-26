@@ -1,0 +1,1 @@
+export default function SettingsPage(){return <div className='bg-white/20 backdrop-blur-xl p-6 rounded-2xl shadow'>Settings Page Placeholder</div>}

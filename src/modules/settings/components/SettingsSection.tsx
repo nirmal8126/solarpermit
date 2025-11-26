@@ -1,0 +1,1 @@
+export default function SettingsSection(){return <div className='p-4 bg-white/20 backdrop-blur-xl rounded-xl shadow'>Settings Section</div>}

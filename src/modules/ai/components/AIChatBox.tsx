@@ -1,0 +1,1 @@
+export default function AIChatBox(){return <div className='p-4 bg-white/20 backdrop-blur-xl rounded-xl shadow'>AI Chat Box</div>}
