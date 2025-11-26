@@ -1,1 +1,10 @@
 node_modules
+
+# Ignore Next.js build artifacts
+.next/
+
+# Ignore environment files
+.env.local
+
+# Ignore macOS system files
+.DS_Store
